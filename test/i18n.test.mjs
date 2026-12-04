@@ -63,21 +63,27 @@ export default async function (G, t) {
   t.eq(found.length, 1, 'one real call found');
   t.deepEq(vm.runInNewContext('(' + found[0] + ')', {}), { en: { 'a.b': "It's (ok)" }, zh: { 'a.b': '没问题）' } });
 
-  const tables = { en: { ...G.i18n.tables.en }, zh: { ...G.i18n.tables.zh } };
+  const tables = { en: { ...G.i18n.tables.en }, zh: { ...G.i18n.tables.zh }, ko: { ...G.i18n.tables.ko } };
   for (const f of fs.readdirSync(SRC).filter((n) => n.endsWith('.ui.js')).sort()) collectUiStrings(f, tables);
 
   const en = Object.keys(tables.en), zh = Object.keys(tables.zh);
   t.ok(en.length > 30, 'has strings: ' + en.length);
   const missingZh = en.filter((k) => tables.zh[k] === undefined);
   const missingEn = zh.filter((k) => tables.en[k] === undefined);
+  const missingKo = en.filter((k) => tables.ko[k] === undefined);
+  const extraKo = en.filter((k) => false).concat(Object.keys(tables.ko).filter((k) => tables.en[k] === undefined));
   t.eq(missingZh.length, 0, 'keys missing in zh: ' + missingZh.slice(0, 12).join(', '));
   t.eq(missingEn.length, 0, 'keys missing in en: ' + missingEn.slice(0, 12).join(', '));
+  t.eq(missingKo.length, 0, 'keys missing in ko: ' + missingKo.slice(0, 12).join(', '));
+  t.eq(extraKo.length, 0, 'ko keys missing in en: ' + extraKo.slice(0, 12).join(', '));
 
   // Placeholders must match between languages, and no value may be empty.
   const ph = (s) => (String(s).match(/\{\w+(?:#\w+)?\}/g) || []).sort().join(',');      // plain and unit placeholders ({h#len})
   const bad = en.filter((k) => ph(tables.en[k]) !== ph(tables.zh[k]));
+  const badKo = en.filter((k) => ph(tables.en[k]) !== ph(tables.ko[k]));
+  t.eq(badKo.length, 0, 'ko placeholder mismatch: ' + badKo.slice(0, 8).join(', '));
   t.eq(bad.length, 0, 'placeholder mismatch: ' + bad.slice(0, 8).join(', '));
-  const empty = en.filter((k) => tables.en[k] === '' || tables.zh[k] === '');
+  const empty = en.filter((k) => tables.en[k] === '' || tables.zh[k] === '' || tables.ko[k] === '');
   t.eq(empty.length, 0, 'empty strings: ' + empty.slice(0, 8).join(', '));
   // CJK spacing in the Chinese templates (docs/glossary.md, writing rules):
   // a Latin word or a figure written into the text stands apart from the Han
@@ -99,6 +105,8 @@ export default async function (G, t) {
   t.eq(cjk.length, 0, 'CJK spacing: ' + cjk.slice(0, 8).join(' | '));
   // zh values should actually be Chinese unless they are symbols / numbers.
   const untranslated = en.filter((k) => /[A-Za-z]{4,}/.test(tables.en[k]) && tables.en[k] === tables.zh[k]);
+  const untranslatedKo = en.filter((k) => /[A-Za-z]{4,}/.test(tables.en[k]) && tables.en[k] === tables.ko[k]);
+  t.eq(untranslatedKo.length, 0, 'identical en/ko text: ' + untranslatedKo.slice(0, 8).join(', '));
   t.eq(untranslated.length, 0, 'identical en/zh text: ' + untranslated.slice(0, 8).join(', '));
 
   // Runtime behaviour.
@@ -130,7 +138,7 @@ export default async function (G, t) {
   G.i18n.add('en', { 'x.onlyEn': 'English only' });
   t.eq(G.t('x.onlyEn'), 'English only', 'falls back to English');
   delete G.i18n.tables.en['x.onlyEn'];
-  G.i18n.toggle(); t.eq(G.i18n.lang, 'en');
+  G.i18n.toggle(); t.eq(G.i18n.lang, 'ko'); G.i18n.toggle(); t.eq(G.i18n.lang, 'en');
   G.i18n.setLang('xx'); t.eq(G.i18n.lang, 'en', 'unknown language falls back');
   // Persistence through the storage shim, and locale detection.
   G.i18n.setLang('zh');

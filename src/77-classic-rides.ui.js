@@ -3303,6 +3303,10 @@
       'skin.classic.entrance': '入口', 'skin.classic.exit': '出口', 'skin.classic.closed': '闭园',
       'skin.classic.wc': '厕所', 'skin.classic.atm': '取款', 'skin.classic.3d': '3D',
     },
+    ko: {
+      'skin.classic.entrance': '입구', 'skin.classic.exit': '출구', 'skin.classic.closed': '폐장',
+      'skin.classic.wc': '화장실', 'skin.classic.atm': 'ATM', 'skin.classic.3d': '3D',
+    },
   });
   // the hut signs carry a word: build them again in the new language
   GM.events.on('lang', function () { GM.sprites.clear('rd.hut:'); });

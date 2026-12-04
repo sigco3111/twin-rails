@@ -1,324 +1,196 @@
-# Twin Rails Park Tycoon
+# 트윈 레일즈 파크 타이쿤 (한국어판)
 
-双轨乐园大亨: an original isometric theme-park management game in one HTML
-file, in the tradition of the park sims of the late 1990s. You lay out a
-park on a tile map, build rides and roller coasters piece by piece, set
-prices, hire staff, and keep thousands of small guests happy enough to
-come back.
+[flatpanda/twin-rails](https://github.com/flatpanda/twin-rails)의 한국어
+번역 포크입니다. 원작자에게 요청이 오면 이 저장소는 내립니다. 라이선스는
+원본과 같은 MIT이고, 원본 README는 [README.en.md](README.en.md)에
+그대로 있습니다.
 
-Twin Rails is the fusion of two original games of the same kind, Skyrail
-Park Tycoon and Lift Hill Tycoon (see [Credits](#credits)). It plays on
-Skyrail's engine with content, rules and art from both, and it can be
-drawn in either game's look: a flat low-poly world in rounded windows, or
-a pixel-art world in bevelled windows, switched at any time.
+双轨乐园大亨: 1990년대 후반 공원 시뮬레이션의 전통을 잇는 오리지널
+아이소메트릭 테마파크 경영 게임이, 하나의 HTML 파일에 들어 있습니다.
+타일 지도에 공원을 꾸미고, 놀이기구와 롤러코스터를 조각조각 짓고,
+가격을 정하고, 직원을 고용해서 수천 명의 작은 손님들이 다시 찾아올
+만큼 행복하게 만드는 게임입니다.
 
-- One self-contained `index.html` (2.7 MB). No server, no network access,
-  no external assets: open the file in a browser.
-- English and Simplified Chinese, switchable at any time.
-- Everything is original: the name, the scenarios, the art (drawn in
-  code), the tunes (synthesised at run time) and the numbers. Nothing is
-  copied from any commercial game.
-- Saves live in the browser (slots, autosave) and can be exported to files.
-  Skyrail saves, profiles and track designs load unchanged.
+트윈 레일즈는 같은 종류의 두 오리지널 게임, Skyrail Park Tycoon과
+Lift Hill Tycoon의 합작입니다(크레딧 참고). Skyrail의 엔진 위에서 두
+게임의 콘텐츠와 규칙, 그림으로 돌아가고, 두 가지 모습으로 그릴 수
+있습니다: 둥근 창의 플랫 로우폴리 세계, 또는 입체 창의 픽셀 아트
+세계. 언제든 바꿀 수 있습니다.
 
-## Play
+- 완전한 `index.html` 하나(2.9MB). 서버도, 네트워크 접근도, 외부
+  에셋도 없습니다: 파일을 브라우저에서 여세요.
+- 한국어, 영어, 중국어 간체를 언제든 전환할 수 있습니다(타이틀
+  화면의 언어 버튼 또는 게임 메뉴 → 옵션).
+- 모든 것이 오리지널입니다: 이름, 시나리오, (코드로 그린) 그림,
+  (실시간 합성) 음악, 수치. 상용 게임에서 가져온 것은 없습니다.
+- 저장은 브라우저에 남고(슬롯, 자동 저장) 파일로 내보낼 수 있습니다.
+  Skyrail의 저장, 프로필, 선로 설계를 그대로 불러옵니다.
 
-Play it online at <https://flatpanda.github.io/twin-rails/>, or open
-`index.html` in a current desktop browser. Every browser check passes
-in Chromium, Firefox and WebKit (the engine of Safari), in Playwright's
-headless builds, opened from `file://`; see [Known limits](#known-limits).
+## 플레이
 
-From the title screen:
+온라인에서 바로 플레이: <https://sigco3111.github.io/twin-rails/>
+(원본: <https://flatpanda.github.io/twin-rails/>), 또는 `index.html`을
+최신 데스크톱 브라우저에서 여세요.
 
-- **New game** lists 18 classic scenarios in four tiers and 13
-  management scenarios. Completing classic scenarios unlocks harder
-  ones; the management scenarios are open from the start. The first,
-  Clover Meadow, walks you through the first steps.
-- **Sandbox** is a free park without an objective on one of twelve
-  landscapes, with or without money.
-- **How to play** explains the game and lists every key; `F1` opens the
-  same pages during a game.
+타이틀 화면에서:
 
-A first park in five steps: drag a street from the gate with the path tool
-(`P`); pick a ride from the ride menu (`N`), place it beside the street,
-give it an entrance and an exit, lead a queue line from the street to the
-entrance and a footpath from the exit back; open the ride with the
-traffic light in its window; add a food stall, a drink stall and a
-restroom; hire a handyman and a mechanic (`H`). Then watch the money
-(`F`), what the guests think (`U`) and the park rating (`K`). The advisor
-chips in the status bar say what holds the park back.
+- **새 게임**: 네 등급의 클래식 시나리오 18개와 경영 시나리오 13개를
+  나열합니다. 클래식 시나리오를 완료하면 더 어려운 것이 열리고, 경영
+  시나리오는 처음부터 열려 있습니다. 첫 번째인 클로버 초원이 첫걸음을
+  안내합니다.
+- **샌드박스**: 열두 가지 지형 위에서 목표 없이 자유롭게 짓는 공원,
+  돈을 쓰거나 쓰지 않거나.
+- **플레이 방법**: 게임 설명과 모든 키 안내. 게임 중에는 `F1`이 같은
+  페이지를 엽니다.
 
-## Features
+다섯 단계로 만드는 첫 공원: 길 도구(`P`)로 정문에서 거리를 끌어 놓고,
+놀이기구 메뉴(`N`)에서 놀이기구를 골라 거리 옆에 놓고, 입구와 출구를
+달고, 거리에서 입구까지 대기줄을, 출구에서 거리로 보도를 잇고, 창의
+신호등으로 개장하고, 음식 가판대·음료 가판대·화장실을 짓고, 잡역부와
+정비공을 고용(`H`)하세요. 그다음 돈(`F`), 손님의 생각(`U`), 공원
+평점(`K`)을 살피세요. 상태 표시줄의 조언 칩이 무엇이 공원을 막는지
+알려줍니다.
 
-- **Land.** Raise, lower, level and paint land, contained water, land and
-  construction rights for sale (build under or over the land beside the
-  park). Twelve landscape generators, from plains, lakes and islands to
-  canyons, deserts and valleys.
-- **Rides.** 24 animated flat rides, 19 shops and facilities, and 18
-  tracked ride types: ten roller coasters (wooden, steel, looping, mine
-  train, launched shuttle, single-car, stand-up, inverted, swinging and a
-  pocket coaster), log flume, raft ride, miniature railway, monorail,
-  chairlift, go-karts with races, a vintage car ride and a ghost train.
-- **Track building.** Piece by piece or from 31 ready-made layouts:
-  chain lifts, boosters, banked curves, helices, loops, half loops,
-  corkscrews, brakes, block sections, photo points, rapids and
-  waterfalls, tunnels and cuttings. Track features are researched like
-  rides. Trains follow real kinematics; a test run charts speed and g
-  forces as it goes, and the ratings follow from the measurements. Your
-  own layouts are saved as designs and exchanged as text. A railway,
-  monorail or chairlift with huts at every station carries guests across
-  a big park.
-- **Guests** with needs, money, tastes, moods and thoughts; they eat,
-  drink, carry balloons and souvenirs, wear the T-shirts they buy,
-  litter, get sick, vandalise a dirty park and tell their friends.
-- **Staff.** Handymen sweep, empty bins, water gardens and mow the lawns;
-  mechanics inspect and repair eleven kinds of breakdown; guards stop
-  vandals; entertainers cheer guests up in nine costumes. Patrol zones,
-  wages, uniform colours.
-- **Scenery.** 129 pieces: trees, plants, walls and fences, water pieces,
-  three landmarks and seven themed sets (among them a pirate bay, a
-  moonlit graveyard and a jungle temple). Footpaths and queue lines on the
-  ground, raised, in cuttings and tunnels, with benches, bins, lamps,
-  signposts, queue boards and no-entry signs.
-- **Business.** Loan and interest, a monthly ledger and graphs, park
-  value, park rating with advice, word of mouth, research, marketing
-  campaigns, weather and seasons, 21 awards, ride upgrades.
-- **Sound** made entirely in code: effects, a park ambience that follows
-  the view, and ten fairground tunes.
-- **Options.** Autosave, date and money formats, metric or imperial
-  units, colour-blind markers, the sound mixer and the look (below).
+## 주요 기능
 
-## Skins
+- **땅.** 땅 올리기·내리기·평탄·색칠, 둑으로 막는 물, 매물로 나온 땅과
+  건설권(공원 옆 땅의 지상 위나 지하에 건설). 평원, 호수, 섬부터 협곡,
+  사막, 계곡까지 열두 가지 지형 생성기.
+- **놀이기구.** 움직이는 고정형 놀이기구 24종, 가게와 편의시설 19종,
+  선로 놀이기구 18종: 롤러코스터 열 종(목재, 철제, 루핑, 광산 열차,
+  발사 셔틀, 싱글카, 스탠드업, 인버티드, 스윙, 포켓 코스터), 통나무
+  급류, 래프트, 미니 철도, 모노레일, 체어리프트, 고카트 등.
+- **롤러코스터 건설.** 조각별 건설 창 또는 완성 설계. 경사 선로,
+  급경사, 헬릭스, 루프, 코르크스크루, 부스터, 절개지와 터널. 시험
+  주행이 속도·높이·중력가속도를 그려주고 흥미·강도·멀미를 계산합니다.
+- **경영.** 입장료와 놀이기구 표, 대출과 이자, 월 결산, 연구, 광고,
+  직원 순찰 구역, 놀이기구 점검과 재단장, 업그레이드.
+- **손님.** 수천 명이 각자 배고픔·목마름·화장실·행복을 가지고 돌아다니고,
+  길을 잃기도 하고, 쓰레기와 긴 줄에 불평합니다.
 
-The look has two independent parts, both switched at once without a
-reload and remembered for the next visit: the **world art** (how the park
-is drawn) and the **windows and toolbar** (the chrome around it). Only the
-picture changes, never the game: a save made in one look plays the same
-in any other.
+## 스킨
 
-| Style | World art | Windows and toolbar |
+모습은 두 부분으로 나뉘고 둘 다 새로고침 없이 바꿀 수 있으며 다음
+방문에도 기억됩니다: **세계 그림**(공원을 그리는 방식)과 **창과 도구
+모음**(주변의 크롬). 그림만 바뀔 뿐 게임은 절대 안 바뀝니다.
+
+| 스타일 | 세계 그림 | 창과 도구 모음 |
 | --- | --- | --- |
-| Modern (the default) | Flat: Skyrail's low-poly look | Modern: rounded windows, line icons |
-| Classic | Classic: Lift Hill Tycoon's pixel art | Classic: bevelled windows, full-colour icons, a dark chart palette |
-| Mixed | any other pair, each part chosen on its own | |
+| 모던 (기본) | 플랫: Skyrail의 로우폴리 | 모던: 둥근 창, 선 아이콘 |
+| 클래식 | 클래식: Lift Hill Tycoon의 픽셀 아트 | 클래식: 입체 창, 컬러 아이콘, 어두운 차트 |
+| 혼합 | 각 부분을 따로 고른 조합 | |
 
-To switch: the game menu (top left), tab **Options**, group **Look**
-(外观). **Style** (风格) picks a preset; **World art** (世界画风) and
-**Windows and toolbar** (窗口与工具栏) pick each part on its own.
+바꾸기: 게임 메뉴(왼쪽 위) → **옵션** 탭 → **모양**.
 
-## Scenarios
+## 시나리오
 
-Money is the game's dollar; every deadline is October of the year named.
+돈 단위는 게임의 달러, 모든 마감은 해당 연도 10월입니다.
 
-**Classic scenarios** (the tiers unlock in turn):
+**클래식 시나리오** (등급이 차례로 열립니다):
 
-| Tier | Scenario | Objective |
+| 등급 | 시나리오 | 목표 |
 | --- | --- | --- |
-| Beginner | Clover Meadow / 三叶草甸 | 150 guests at a park rating of 500, Year 2 |
-| | Heron Lakes / 鹭湖 | 420 guests at 650, Year 3 |
-| | Pinewhistle Woods / 松哨林 | park value $13,000, Year 3 |
-| | Saltwind Pier / 咸风码头 | $1,400 of ride tickets in a month, Year 3 |
-| Intermediate | Copper Mesa / 赤铜台地 | three different coasters of excitement 5.5, Year 3 |
-| | Ribbon River / 缎带河 | rating 620 with 600 guests for six months running, Year 4; the old trees stay |
-| | Rustgate Gardens / 锈门花园 | loan repaid and park value $3,500, Year 4 |
-| | Foghorn Island / 雾角岛 | 570 guests at 650, Year 4; nothing taller than the lighthouse |
-| Expert | Cauldron Basin / 巨釜盆地 | four coasters of excitement 7, Year 3 |
-| | Frostfall Ridge / 霜降岭 | rating 600 with 450 guests for four months running, Year 4; no advertising |
-| | Thousand Lanterns / 千灯原 | park value $50,000, Year 5 |
-| Far Country | Maple Glade / 枫叶林地 | 600 guests at 650, Year 3 |
-| | Kingfisher Bay / 翠鸟湾 | 660 guests at 630, Year 3 |
-| | Rolling Ridge / 起伏山岭 | park value $14,500, Year 4 |
-| | Sundial Dunes / 日晷沙丘 | four coasters of excitement 5.5, no inversions, Year 3 |
-| | Coral Cay / 珊瑚礁岛 | $2,100 of ride tickets in a month, Year 3 |
-| | Ironwood Gorge / 铁木峡 | loan repaid and park value $5,000, Year 4 |
-| | Emerald Valley / 翡翠谷 | 480 guests at 640, Year 4; no advertising |
+| 초급 | 클로버 초원 | 손님 150명, 평점 500, 2년차 |
+| | 왜가리 호수 | 손님 420명, 평점 650, 3년차 |
+| | 소나무휘파람 숲 | 공원 가치 $13,000, 3년차 |
+| | 소금바람 부두 | 한 달 놀이기구 표 $1,400, 3년차 |
+| 중급 | 구리 메사 | 서로 다른 코스터 3개, 흥미 5.5, 3년차 |
+| | 리본 강 | 손님 600명에 평점 620을 여섯 달 연속, 4년차. 고목 보존 |
+| | 녹슨문 정원 | 대출 상환 + 공원 가치 $3,500, 4년차 |
+| | 안개뿔 섬 | 손님 570명, 평점 650, 4년차. 등대보다 높이 금지 |
+| 전문가 | 가마솥 분지 | 코스터 4개, 흥미 7, 3년차 |
+| | 서리폭포 능선 | 손님 450명에 평점 600을 넉 달 연속, 4년차. 광고 금지 |
+| | 천 개의 등불 | 공원 가치 $50,000, 5년차 |
+| 먼 나라 | 단풍 숲터 | 손님 600명, 평점 650, 3년차 |
+| | 물총새 만 | 손님 660명, 평점 630, 3년차 |
+| | 구르는 능선 | 공원 가치 $14,500, 4년차 |
+| | 해시계 모래언덕 | 코스터 4개, 흥미 5.5, 거꾸로 뒤집기 금지, 3년차 |
+| | 산호 케이 | 한 달 놀이기구 표 $2,100, 3년차 |
+| | 철목 협곡 | 대출 상환 + 공원 가치 $5,000, 4년차 |
+| | 에메랄드 계곡 | 손님 480명, 평점 640, 4년차. 광고 금지 |
 
-**Management scenarios**: you take over a finished park, generated anew
-for every game. The briefing names the layout ("Layout 48213"), and the
-picker and the game menu offer the same layout again or a new one. Six of
-the parks come with named problems (overstaffed, giveaway or dear
-prices, too few stalls or toilets, litter and vandals, old coasters, debt).
+**경영 시나리오** (완성된 공원을 인수, 배치는 매번 새로워집니다):
 
-| Tier | Scenario | Objective |
+| 등급 | 시나리오 | 목표 |
 | --- | --- | --- |
-| Beginner | Marigold Gardens / 金盏花园 | 450 guests at 580, Year 3 |
-| | Lullaby Green / 摇篮曲绿地 | 650 guests at 690, Year 3; a height limit |
-| | Brass Anchor Pier / 铜锚栈桥 | $900 of ride tickets in a month, Year 3 |
-| | Gullwing Promenade / 鸥翼长廊 | $1,400 of profit a month (over three months) and 550 guests, Year 2 |
-| | Willowmere Resort / 柳湖度假村 | 950 guests, 72 % of them happy, Year 3 |
-| Intermediate | Timberline Park / 林线乐园 | 62 % happy with 450 guests, Year 3; wooden coasters only |
-| | Grubby Hollow / 邋遢谷 | rating 540 with 330 guests for three months running, Year 3 |
-| | Driftwood Boardwalk / 漂木栈道 | $650 of shop profit, 50 % happy, park value $12,000, Year 3 |
-| | Thistledown Fair / 蓟花集市 | 900 guests, 76 % happy, rating 650, Year 3 |
-| Expert | Borrowed Crown / 借来的王冠 | loan repaid and park value $8,000, Year 4 |
-| | Colossus Fields / 巨像原野 | $2,500 of profit in each of four months running, Year 2; no land to buy |
-| | Highcrest / 高岗峰 | $450 of ride tickets in a month and park value $16,000, Year 4 |
-| | Goldspire / 金塔谷 | the $20,000 loan repaid and park value $19,000, Year 4 |
+| 초급 | 마리골드 정원 | 손님 450명, 평점 580, 3년차 |
+| | 자장가 초원 | 손님 650명, 평점 690, 3년차. 높이 제한 |
+| | 황동닻 부두 | 한 달 놀이기구 표 $900, 3년차 |
+| | 갈매기날개 산책로 | 월 이익 $1,400(세 달에 걸쳐) + 손님 550명, 2년차 |
+| | 버들호수 리조트 | 손님 950명, 그중 72% 행복, 3년차 |
+| 중급 | 수목한계선 공원 | 손님 450명에 62% 행복, 3년차. 목재 코스터만 |
+| | 지저분 골짜기 | 손님 330명에 평점 540을 석 달 연속, 3년차 |
+| | 유목 산책로 | 가게 이익 $650, 50% 행복, 공원 가치 $12,000, 3년차 |
+| | 엉겅퀴 장터 | 손님 900명, 76% 행복, 평점 650, 3년차 |
+| 전문가 | 빌린 왕관 | 대출 상환 + 공원 가치 $8,000, 4년차 |
+| | 거상 들판 | 넉 달 연속 월 이익 $2,500, 2년차. 땅 매입 불가 |
+| | 높은마루 | 한 달 놀이기구 표 $450 + 공원 가치 $16,000, 4년차 |
+| | 황금첨탑 | $20,000 대출 상환 + 공원 가치 $19,000, 4년차 |
 
-Most scenarios are lost early if the park rating stays low for months.
-Every target was set against scripted play over many draws of the game
-(`docs/api-scenarios.md`, section 9).
+공원 평점이 몇 달 낮게 머물면 대부분의 시나리오는 일찍 실패합니다.
 
-## Controls
+## 조작법
 
-| Input | Does |
+| 입력 | 동작 |
 | --- | --- |
-| Right drag (left drag on open ground) | move the view |
-| `W A S D` or arrow keys | scroll |
-| Mouse wheel, `+` `-` | zoom about the pointer |
-| `Q` `E` | rotate the view |
-| `Space`, `1` to `4` | pause; speed 1x, 2x, 4x, 8x |
-| `L` `B` `P` `C` `N` | land, bulldozer, paths, scenery, new ride or shop |
-| `F` `K` `O` `U` `H` `I` `M` | finances, park, rides, guests, staff, research, marketing |
-| `Tab` `J` `V` `G` | map, messages, view options, grid lines |
-| `5` `6` `7` `8` | scenery, rides, supports, guests: shown, see-through, hidden |
-| `9` `0` | heights of the land, the underground view |
-| `Shift+O` `Shift+Y` `Shift+P` | land ownership, heights on track, heights on paths |
-| `R` | turn the piece you are placing |
-| `Esc` or right-click | put the tool away and close its window; with no tool, close the front window |
-| Right-click with the path or scenery tool | remove the path tile or piece under the pointer |
-| `Ctrl+S`, `F1` | quick save, help |
+| 오른쪽 끌기 (빈 땅에서는 왼쪽 끌기) | 화면 이동 |
+| `W A S D` 또는 방향키 | 스크롤 |
+| 마우스 휠, `+` `-` | 포인터 기준 확대 |
+| `Q` `E` | 화면 회전 |
+| `Space`, `1`~`4` | 일시정지, 1·2·4·8배속 |
+| `L` `B` `P` `C` `N` | 땅, 불도저, 길, 조경, 새 놀이기구·가게 |
+| `F` `K` `O` `U` `H` `I` `M` | 재정, 공원, 놀이기구, 손님, 직원, 연구, 마케팅 |
+| `Tab` `J` `V` `G` | 지도, 메시지, 보기 옵션, 격자선 |
+| `5` `6` `7` `8` | 조경·놀이기구·지지대·손님: 보임·투명·숨김 |
+| `9` `0` | 땅의 높이, 지하 보기 |
+| `Shift+O` `Shift+Y` `Shift+P` | 토지 소유, 선로의 높이, 길의 높이 |
+| `R` | 놓으려는 것 회전 |
+| `Esc` 또는 오른쪽 클릭 | 도구 내려놓기와 창 닫기 |
+| 길·조경 도구로 오른쪽 클릭 | 포인터 아래 길 타일·조경 제거 |
+| `Ctrl+S`, `F1` | 빠른 저장, 도움말 |
 
-While a track is under construction: `J K L` direction, `U N` slope, `M`
-long transitions, `B` banking, `H` chain lift, `Enter` build, `Backspace`
-remove, `[ ]` step along the track, `T` other end. Land and water: click
-raises, `Shift`+click lowers, `T` `V` step what the pointer is on. The
-game menu lists every key.
+선로 건설 중: `J K L` 방향, `U N` 경사, `M` 긴 전이, `B` 경사각,
+`H` 체인 리프트, `Enter` 건설, `Backspace` 제거, `[ ]` 선로 따라
+이동, `T` 반대쪽 끝. 땅과 물: 클릭은 올리기, `Shift`+클릭은 내리기,
+`T` `V`는 포인터 아래 것을 단계별로.
 
-A trackpad works (two fingers move the view, a pinch zooms) and so does a
-touch screen, though the windows are laid out for a desktop.
+트랙패드(두 손가락 이동, 오므리면 확대)와 터치 화면도 되지만 창
+배치는 데스크톱용입니다.
 
-## Build and test
+## 빌드와 테스트
 
-Needs Node (developed with Node 26; the build and the tests use no
-packages). The browser checks use Playwright with its own browsers, kept
-inside the repository:
-
-```
-npm install
-PLAYWRIGHT_BROWSERS_PATH=.pw-browsers npx playwright install chromium chromium-headless-shell
-PLAYWRIGHT_BROWSERS_PATH=.pw-browsers npx playwright install firefox webkit   # only for --browser
-```
+Node가 필요합니다(Node 26에서 개발; 빌드와 테스트는 패키지를 쓰지
+않습니다). 브라우저 검사는 Playwright와 그 브라우저를 저장소 안에
+둡니다:
 
 ```
-node build.mjs --release       # src/ -> index.html, the build that ships (fails above 3.2 MB)
-node build.mjs                 # a dev build: adds the example module and the 3D spike (index.html#dev)
-node test/run.mjs -j 4         # 85 headless test files and the load check, about a minute
-node test/run.mjs track        # only the files whose name contains "track"
-PLAY_ALL=1 node test/run.mjs balance-scenarios   # the 18 classic scenarios played to their deadlines
-PLAY_ALL=1 node test/run.mjs manage-balance      # the 13 management scenarios, manager and untouched
-BALANCE_STATS=1 node test/run.mjs balance-stats  # every scenario over 10 draws / 100 layouts (about 2 h at -j 8)
-node tools/check.mjs           # a private release build plus every test and browser script
-node tools/check.mjs --browser webkit --skin classic --lang zh --skip-tests
-node tools/skin-coverage.mjs   # every id drawn in both art skins, every icon in both sets
+node build.mjs --release       # src/ -> index.html, 출시 빌드 (3.2MB 초과 시 실패)
+node build.mjs                 # 개발 빌드: 예제 모듈과 3D 스파이크 추가 (index.html#dev)
+node test/run.mjs -j 4         # 헤드리스 테스트 전부, 약 1분
+node test/run.mjs --fast -j 4  # 빠른 스위트
 ```
 
-To release: `node tools/check.mjs` green, then `node build.mjs --release`
-and commit the `index.html` it writes. `index.html` is generated: never
-edit it. The release build leaves out the developer files
-(`src/97-example*`, `src/78-view3d.ui.js`), fails on a syntax error in any
-source file, and carries this game's MIT licence and Lift Hill Tycoon's
-MIT notice at the top.
+출시: `node tools/check.mjs`가 초록이면 `node build.mjs --release`를
+돌리고 만들어진 `index.html`을 커밋합니다. `index.html`은 생성물이니
+직접 고치지 마세요.
 
-A push to `main` publishes the Pages site (`.github/workflows/pages.yml`):
-`site/` (the landing page and its screenshots, taken with
-`tools/site-shots.mjs` and `tools/png-quant.mjs`) with the committed
-`index.html` as `play.html`, after the fast headless suite.
+`main`에 푸시하면 Pages 사이트가 배포됩니다(`.github/workflows/pages.yml`).
 
-## Source
+## 한국어 번역
 
-```
-src/NN-name.js       simulation layer: no DOM, deterministic, runs in Node
-src/NN-name.ui.js    drawing, tools, windows, skins
-test/                headless tests (test/run.mjs)
-tools/               build checks and browser scripts (Playwright)
-docs/                one API reference per module, the glossary, the fusion plan and ledgers
-```
+- 번역 문자열은 `src/98-i18n-ko.js` 한 파일에 모여 있고, 부팅 직전에
+  로드되어 기존 en/zh 등록을 덮어씁니다(키 2,455개). 타이틀 화면의
+  언어 버튼이 한국어를 순환에 포함합니다.
+- `test/i18n.test.mjs`와 `test/i18n-audit.test.mjs`가 한국어 표의 누락·
+  초과 키, 자리표시자 일치, 이름 중복을 검증합니다.
+- 시스템 글꼴 스택을 그대로 쓰므로 별도 한글 글꼴이 필요 없습니다.
 
-- [ARCHITECTURE.md](ARCHITECTURE.md): the engine and the contracts between
-  the modules. Read sections 1 to 3 and 13 first; section 17 indexes the
-  feature modules.
-- `docs/api-*.md`: the reference of each module; `docs/api-skins.md` for
-  both skin axes.
-- [docs/glossary.md](docs/glossary.md): the words of the interface in both
-  languages. Keep to it when you add strings.
-- `docs/fusion-ports.md`: every item taken from Lift Hill Tycoon, with
-  its conversion, measured effect and status; `docs/fusion-catalogue.md`:
-  every content id the fusion added.
-- [PROGRESS.md](PROGRESS.md): the state of the release and its known weak
-  spots.
+## 크레딧
 
-The simulation is deterministic (one seeded generator, plain JSON state):
-the same seed and the same actions give the same park, which is what the
-scripted play tests rely on. Storage keys, the save format tag and the
-track format keep their Skyrail names.
+원작: **flatpanda** — [twin-rails](https://github.com/flatpanda/twin-rails).
+Skyrail Park Tycoon과 Lift Hill Tycoon의 엔진·콘텐츠를 바탕으로 한
+오리지널 합작. 이름, 시나리오, 그림, 음악, 수치 모두 오리지널이며
+MIT 라이선스입니다(LICENSE 및 LICENSES.md 참고).
 
-## Known limits
-
-Nobody has played the release by hand to a scenario's deadline, listened
-to its sound, or opened it in an installed browser or on a real touch
-screen; the checks are scripts with synthesised input in headless
-browsers.
-
-Accepted by the owner for v1.0 (2026-12-02), not fixed in this release:
-
-- **Driftwood Boardwalk** is not quite balanced. The scripted manager
-  wins 97 % of layouts 1-200 but only 91 % of the held-out layouts
-  201-300, where a park that builds no stall wins 6 % (the limit is 5 %).
-  Its targets were not retuned again.
-- **Park value can be bought.** Leave the park alone and, in the deadline
-  month, spend the park's own cash on the dearest scenery: the park value
-  passes the target in Highcrest (13 of 21 layouts tried), Goldspire (9 of
-  9) and Borrowed Crown (2 of 4). `test/exploits.test.mjs` does not catch
-  it, because its scenery dump borrows first and plays only layout 1. The
-  likely fix is to leave scenery bought in the last months out of the
-  value (or phase it in over longer), then re-run the value statistics.
-
-Also accepted, against two targets of the fusion plan: one kind of ride
-or stall still earns the most in most winning parks (in the scripted classic plays a single pirate ship is the
-top earner in 63 % of them, in the management plays the burger bars
-together in 95 %, where the plan asked for at most half), and the large
-park draws 19 % slower in `flat` than the stage-1 build did (the plan
-allowed 15 %). [PROGRESS.md](PROGRESS.md) lists the rest.
-
-**Slow machines.** The game was tuned to stay playable on a laptop with
-a fifth of a fast desktop's single-core speed (an Intel N50 class
-machine), measured by slowing the main thread of Chromium five times
-(`tools/perf-lowend.mjs`, [docs/perf-lowend.md](docs/perf-lowend.md)).
-At that speed the flat look holds about 30 frames a second in a park of
-1,500 guests, with a simpler crowd that switches on by itself while
-frames are slow. The classic look meets the same target in most views
-but runs a little under it in some (rotated views of a busy park, a
-coaster design following the pointer, long sessions in a crowded park).
-There is no margin at six times slower, and the throttle does not slow
-the GPU, so a real low-end laptop may do worse; none has been tried.
-
-## Credits
-
-- **Skyrail Park Tycoon** (云霄乐园大亨), built by Fable 5.2, is the base:
-  the engine, the flat art and the modern shell, the economy, guests,
-  staff, tracked rides and their physics, eleven classic scenarios, seven
-  management scenarios and their park generator, the tunes.
-- **Lift Hill Tycoon**, built by Opus 5.5 and released under the MIT
-  licence, gave the classic art skin and the classic shell (its pixel art
-  and chrome, lifted with attribution), and the ideas behind ten flat
-  rides, three shops, five tracked ride types, go-kart races,
-  construction rights, three map styles, track-feature research, lawns
-  and mowing, costumes, guest thoughts, breakdown kinds, awards, themed
-  scenery, animated water, CJK spacing, units, save thumbnails, a tenth
-  tune, and the premises of the seven Far Country scenarios and the six
-  management parks with problems. Gameplay was re-implemented in this
-  game's units, never copied. Its licence and the list of lifted files are
-  in [LICENSES.md](LICENSES.md) and [A-REF.md](A-REF.md).
-- Both source games have the same Chinese title, 云霄乐园大亨. The
-  Chinese text of this game names Lift Hill Tycoon by its English name,
-  so that its messages about Lift Hill Tycoon saves are not read as
-  being about Skyrail's.
-- **The fusion** (the plan, the ports, the skin system, the new scenarios,
-  the balance and the verification) was built with Claude Opus 5.5 in
-  Claude Code.
-
-## Licence
-
-MIT, see [LICENSE](LICENSE). The parts adapted from Lift Hill Tycoon keep
-its MIT notice; [LICENSES.md](LICENSES.md) has both.
+이 포크는 한국어 번역만 더합니다. 원작자가 요청하면 저장소를 내립니다.
+문제가 있으면 이슈를 남겨 주세요.

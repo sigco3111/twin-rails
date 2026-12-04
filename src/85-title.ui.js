@@ -117,7 +117,7 @@
       h('div.title-buttons', null,
         W.button({ label: 'title.newSandbox', icon: 'play', primary: true, onClick: function () { api.startSandbox(); } }),
         W.button({ label: 'title.continue', icon: 'load', disabled: function () { return !hasSave; }, onClick: function () { api.continueGame(); } }),
-        W.button({ label: function () { return G.i18n.lang === 'zh' ? 'English' : '中文'; }, icon: 'globe', onClick: function () { G.i18n.toggle(); } })),
+        W.button({ label: function () { return { en: '中文', zh: '한국어', ko: 'English' }[G.i18n.lang] || 'English'; }, icon: 'globe', onClick: function () { G.i18n.toggle(); } })),
       h('div.title-foot', { text: G.t(G.platform.storage.volatile ? 'menu.volatile' : 'title.hint') })));
   }
 

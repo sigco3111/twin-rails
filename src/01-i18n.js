@@ -4,11 +4,11 @@
   'use strict';
   var G = globalThis.G;
 
-  var tables = { en: {}, zh: {} };
+  var tables = { en: {}, zh: {}, ko: {} };
   var LANG_KEY = 'skyrail.lang';
 
   var I = G.i18n = {
-    langs: ['en', 'zh'],
+    langs: ['en', 'zh', 'ko'],
     lang: 'en',
     tables: tables,
     /**
@@ -47,7 +47,7 @@
       var stored = G.platform.storage.get(LANG_KEY);
       if (stored && I.langs.indexOf(stored) >= 0) { I.setLang(stored, { noPersist: true }); return; }
       var loc = String(G.platform.locale() || 'en').toLowerCase();
-      I.setLang(loc.indexOf('zh') === 0 ? 'zh' : 'en', { noPersist: true });
+      I.setLang(loc.indexOf('zh') === 0 ? 'zh' : (loc.indexOf('ko') === 0 ? 'ko' : 'en'), { noPersist: true });
     },
   };
 

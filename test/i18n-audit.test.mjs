@@ -38,7 +38,7 @@ function code(file) {
 
 export default async function (G, t) {
   const files = fs.readdirSync(SRC).filter((n) => n.endsWith('.js') && !/^97-example/.test(n)).sort();
-  const tables = { en: { ...G.i18n.tables.en }, zh: { ...G.i18n.tables.zh } };
+  const tables = { en: { ...G.i18n.tables.en }, zh: { ...G.i18n.tables.zh }, ko: { ...G.i18n.tables.ko } };
   for (const f of files.filter((n) => n.endsWith('.ui.js'))) {
     for (const arg of i18nAddArgs(fs.readFileSync(path.join(SRC, f), 'utf8'))) {
       const v = vm.runInNewContext('(' + arg + ')', {});
@@ -50,7 +50,7 @@ export default async function (G, t) {
   // built-in layout (its name before the parenthesis), an award or a scenario reads as one thing
   // only, in either language (a layout named after a ride type sent players to the wrong menu)
   const NAMED = /^(ride\.type|scenery\.item|track\.design|award\.[^.]+\.name$|scn\.[^.]+\.name$)/;
-  for (const lang of ['en', 'zh']) {
+  for (const lang of ['en', 'zh', 'ko']) {
     const seen = {}, clash = [];
     for (const k in tables[lang]) {
       if (!NAMED.test(k) || /\.(desc|brief|tip)$/.test(k)) continue;
@@ -77,7 +77,7 @@ export default async function (G, t) {
         const k = m[1];
         if (!KEY.test(k)) continue;
         uses++;
-        if (tables.en[k] === undefined || tables.zh[k] === undefined) missing.push(f + ': ' + k);
+        if (tables.en[k] === undefined || tables.zh[k] === undefined || tables.ko[k] === undefined) missing.push(f + ': ' + k);
       }
     }
   }
@@ -107,6 +107,6 @@ export default async function (G, t) {
   // ---- quantities: the unit placeholders, never a unit written after a placeholder
   const UNIT = /\{\w+\}\s?(m|km\/h|m\/s|ft|mph|°C|°F|米|公里\/小时|米\/秒|英尺|平方米)(?![\w一-鿿/])/;
   const units = [];
-  for (const lang of ['en', 'zh']) for (const [k, v] of Object.entries(tables[lang])) if (!/^fmt\.u\./.test(k) && UNIT.test(String(v))) units.push(lang + ' ' + k + ': ' + v);
+  for (const lang of ['en', 'zh', 'ko']) for (const [k, v] of Object.entries(tables[lang])) if (!/^fmt\.u\./.test(k) && UNIT.test(String(v))) units.push(lang + ' ' + k + ': ' + v);
   t.eq(units.length, 0, 'strings that write a unit themselves: ' + units.slice(0, 8).join(', '));
 }
