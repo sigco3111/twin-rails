@@ -51,6 +51,12 @@ Lift Hill Tycoon의 합작입니다(크레딧 참고). Skyrail의 엔진 위에�
 평점(`K`)을 살피세요. 상태 표시줄의 조언 칩이 무엇이 공원을 막는지
 알려줍니다.
 
+## 스크린샷
+
+| 타이틀 | 시나리오 선택 | 게임 화면 |
+| --- | --- | --- |
+| ![타이틀](docs/screenshots/main-title.png) | ![시나리오 선택](docs/screenshots/scenarios.png) | ![게임 화면](docs/screenshots/in-game.png) |
+
 ## 주요 기능
 
 - **땅.** 땅 올리기·내리기·평탄·색칠, 둑으로 막는 물, 매물로 나온 땅과
